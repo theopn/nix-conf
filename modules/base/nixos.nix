@@ -35,6 +35,8 @@
       #arduino-ide kicad
     ];
 
+    # CS592-FIA stuff
+    #services.udev.packages = [ pkgs.python3Packages.chipwhisperer ];
 
     # Environment variables
     environment.localBinInPath = true;  # add ~/.local/bin to $PATH
