@@ -28,7 +28,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixos-hardware, nix-darwin, home-manager, dotfiles, ... }:
+  outputs = inputs@{ self, nixpkgs, nixos-hardware, nix-darwin, home-manager, ... }:
     let
       # scanned modules from import-tree
       dendriticModules = inputs.flake-parts.lib.mkFlake { inherit inputs; } (
@@ -114,7 +114,7 @@
                 nixvim
 
                 # modules/cli-tools
-                bat btop eza fastfetch fd fzf git lf ripgrep zoxide
+                bat btop eza fastfetch fd fzf git ripgrep zoxide
                 # modules/editor
                 neovide vim
                 # modules/shell
@@ -132,6 +132,10 @@
                 rofi swayidle swaylock theme waybar
                 # modules/media
                 mpv imv zathura
+
+                # Packages + config coming from my custom `dot` command (see `modules/dotfiles.nix`)
+                dotfiles
+                lf
               ];
             })
 

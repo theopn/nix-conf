@@ -11,8 +11,8 @@
   flake.modules.homeManager.dotfiles = { config, lib, ... }:
   let
     # Set to `true` to use ~/dotfiles instead for testing
-    is_using_local_version = false;
-      #is_using_local_version = true;
+      is_using_local_version = false;
+      # is_using_local_version = true;
     local_version = "${config.home.homeDirectory}/dotfiles";
   in {
     _module.args.dot = pkg:
