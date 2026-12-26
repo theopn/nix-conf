@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798145628,
+        "narHash": "sha256-ljbmUjdPfDMPVPolQcdto4hiDyGzs+bDIqpehiJCg8o=",
+        "owner": "theopn",
+        "repo": "dotfiles",
+        "rev": "354ce7636c7bbb0273603fc6f1fd336f38c10983",
+        "type": "github"
+      },
+      "original": {
+        "owner": "theopn",
+        "repo": "dotfiles",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -196,6 +212,7 @@
     },
     "root": {
       "inputs": {
+        "dotfiles": "dotfiles",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

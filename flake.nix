@@ -1,5 +1,5 @@
 {
-  description = "Theo's Nix Flake for NixOS (Framework 13), nix-darwin (M4 Mac Mini), and home-manager";
+  description = "Theo's Nix Flake(s)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -21,9 +21,14 @@
     # For the Dendritic pattern
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    dotfiles = {
+      url = "github:theopn/dotfiles";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixos-hardware, nix-darwin, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, nixos-hardware, nix-darwin, home-manager, dotfiles, ... }:
     let
       # scanned modules from import-tree
       dendriticModules = inputs.flake-parts.lib.mkFlake { inherit inputs; } (
