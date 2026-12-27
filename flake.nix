@@ -22,6 +22,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
+    # non-flake input
     dotfiles = {
       url = "github:theopn/dotfiles";
       flake = false;
@@ -68,15 +69,19 @@
                 nixvim
 
                 # modules/cli-tools
-                bat btop eza fastfetch fd fzf git lf ripgrep zoxide
+                bat btop eza fd fzf ripgrep zoxide
                 # modules/editor
                 neovide vim
                 # modules/shell
                 fish starship zsh
-                kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
                 # modules/web
                 syncthing
 
+                # Packages + config coming from my custom `dot` command (see `modules/dotfiles.nix`)
+                dotfiles
+                fastfetch git
+                kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
+                lf
               ];
             })
           ];
