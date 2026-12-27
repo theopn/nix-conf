@@ -119,7 +119,6 @@
                 neovide vim
                 # modules/shell
                 fish
-                kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
                 starship zsh
                 # modules/web
                 syncthing
@@ -135,7 +134,9 @@
 
                 # Packages + config coming from my custom `dot` command (see `modules/dotfiles.nix`)
                 dotfiles
-                fastfetch git lf
+                fastfetch git
+                kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
+                lf
               ];
             })
 
