@@ -114,7 +114,7 @@
                 nixvim
 
                 # modules/cli-tools
-                bat btop eza fastfetch fd fzf git ripgrep zoxide
+                bat btop eza fastfetch fd fzf ripgrep zoxide
                 # modules/editor
                 neovide vim
                 # modules/shell
@@ -135,7 +135,7 @@
 
                 # Packages + config coming from my custom `dot` command (see `modules/dotfiles.nix`)
                 dotfiles
-                lf
+                git lf
               ];
             })
 
