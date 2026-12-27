@@ -69,9 +69,9 @@
                 nixvim
 
                 # modules/cli-tools
-                bat btop eza fd fzf ripgrep zoxide
+                bat btop
                 # modules/editor
-                neovide vim
+                neovide
                 # modules/shell
                 fish starship zsh
                 # modules/web
@@ -81,7 +81,7 @@
                 dotfiles
                 fastfetch git
                 kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
-                lf
+                lf tmux vim
               ];
             })
           ];
@@ -119,7 +119,7 @@
                 nixvim
 
                 # modules/cli-tools
-                bat btop eza fastfetch fd fzf ripgrep zoxide
+                bat btop
                 # modules/editor
                 neovide
                 # modules/shell

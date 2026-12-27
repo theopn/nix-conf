@@ -15,7 +15,6 @@
       hugo
       openconnect
       qemu
-      #tmux
       tree
       wget
 
@@ -33,6 +32,18 @@
       cargo
       rustc
       sqlite
+
+      # they have their own home-manager module, which I usually prefer
+      # however, my shell config is managed by dotfiles repository, meaning
+      # home-manager cannot do all the little silent shell integration stuff
+      # it does (e.g., ripgrep does not parse config unless
+      # RIPGREP_CONFIG_PATH is set). So it's better to use install them as packages,
+      # and have my shell config deal with their initialization, integration, etc.
+      eza
+      fd
+      fzf
+      ripgrep
+      zoxide
 
       # Horrible name, but platformio = platformio-chrootenv = FHS wrapper for Linux
       # Configuring udev rule doesn't seem to be necessary as long as `dialout` group is set
