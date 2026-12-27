@@ -121,7 +121,7 @@
                 # modules/cli-tools
                 bat btop eza fastfetch fd fzf ripgrep zoxide
                 # modules/editor
-                neovide vim
+                neovide
                 # modules/shell
                 fish
                 starship zsh
@@ -141,7 +141,7 @@
                 dotfiles
                 fastfetch git
                 kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
-                lf
+                lf tmux vim
               ];
             })
 
