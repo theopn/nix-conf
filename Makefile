@@ -12,6 +12,10 @@ update:
 	@echo "$(BOLD)$(GREEN)===== Updating flake lock =====$(RESET)"
 	nix flake update
 
+update-dotfiles:
+	@echo "$(BOLD)$(GREEN)===== Updating dotfiles hash =====$(RESET)"
+	nix flake update dotfiles
+
 clean:
 	@echo "$(BOLD)$(GREEN)===== Running nix-collect-garbage =====$(RESET)"
 	sudo nix-collect-garbage --delete-older-than 7d
@@ -49,7 +53,12 @@ wittgenstein-test:
 		exit 1; \
 	fi
 	@echo "$(BOLD)$(BLUE)=====> Testing wittgenstein <=====$(RESET)"
-	sudo nixos-rebuild test --flake .#wittgenstein
+# --impure lets Nix read local directories (i.e., `~/dotfiles`)
+# Combined with the function I made in `./modules/dotfiles.nix`, this can be useful.
+# However, I obvi odn't want it in `switch` or `boot` since
+# actual generations should only contain reproducible build; i.e., only files from Nix
+# See aforementioned `dotfiles.nix` for the testing workflow.
+	sudo nixos-rebuild test --impure --flake .#wittgenstein
 
 wittgenstein-boot:
 	@if [ "$$(uname)" != "Linux" ]; then \
