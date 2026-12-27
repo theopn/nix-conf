@@ -135,7 +135,7 @@
 
                 # Packages + config coming from my custom `dot` command (see `modules/dotfiles.nix`)
                 dotfiles
-                git lf
+                fastfetch git lf
               ];
             })
 
