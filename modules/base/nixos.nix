@@ -46,13 +46,22 @@
     };
 
     # Extra zsh functions in /etc/zsh*
-    # I could do this, but I want zsh to be extra stable
-    # since this is a login shell.
-    # Instead I will add all the features I want in Fish.
-    # programs.zsh = {
-    #   autosuggestions.enable = true;
-    #   syntaxHighlighting.enable = true;
-    # };
+    programs.zsh = {
+      # I could do this, but I want zsh to be extra stable
+      # since this is a login shell.
+      # Instead I will add all the features I want in Fish.
+      # autosuggestions.enable = true;
+      # syntaxHighlighting.enable = true;
+
+      # Since I don't manage zsh with HM, I need to source this file.
+      # One small difference is that because I use HM as NixOS module,
+      # instead of $HOME/.nix-profile, the file is located at /etc
+      # See: https://nix-community.github.io/home-manager/faq/session-variables.html
+      shellInit = ''
+        [ -r /etc/profiles/per-user/theopn/etc/profile.d/hm-session-vars.sh ] \
+        && . /etc/profiles/per-user/theopn/etc/profile.d/hm-session-vars.sh
+      '';
+    };
 
   };
 }
