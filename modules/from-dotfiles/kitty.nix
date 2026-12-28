@@ -12,11 +12,15 @@
       font_family ${kittyFontName}
       font_size ${toString kittyFontSize}
 
+      '' + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+
       # behavior is up to compositor, but Niri needs decoration to support transparency
       hide_window_decorations no
 
+      # my dotfiles config sources /opt/homebrew/fish so I only need this in NixOS
       shell ${lib.getExe pkgs.fish} --login --interactive
     '';
+
   };
 }
 
