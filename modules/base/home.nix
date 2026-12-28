@@ -3,13 +3,6 @@
   flake.modules.homeManager.home-base = { pkgs, lib, config, ... }: {
     xdg.enable = true;
 
-    home.sessionVariables = {
-      XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/Pictures";
-      XDG_PICTURES_DIR = "${config.home.homeDirectory}/Pictures";
-
-      THEOSHELL_TRASH_DIR = "${config.xdg.dataHome}/theoshell/trash";
-    };
-
     home.packages = with pkgs; [
       # tools
       hugo
@@ -53,6 +46,17 @@
       # I am not sure if I will ever use this again after CS489
       #(if stdenv.isLinux then platformio else platformio-core)
     ];
+
+
+    # Since I started to manage my zsh config with traditional Dotfiles,
+    # these variables have no effects. Set them in .zshenv.
+    # home.sessionVariables = {
+    #   XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/Pictures";
+    #   XDG_PICTURES_DIR = "${config.home.homeDirectory}/Pictures";
+    #
+    #   THEOSHELL_TRASH_DIR = "${config.xdg.dataHome}/theoshell/trash";
+    # };
+
 
     programs.man.generateCaches = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin false;
     programs.home-manager.enable = true;

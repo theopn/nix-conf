@@ -70,8 +70,6 @@
 
                 # modules/editor
                 neovide
-                # modules/shell
-                zsh
                 # modules/web
                 syncthing
 
@@ -79,7 +77,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
-                lf starship tmux vim
+                lf starship tmux vim zsh
               ];
             })
           ];
@@ -136,7 +134,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
-                lf starship tmux vim
+                lf starship tmux vim zsh
               ];
             })
 
