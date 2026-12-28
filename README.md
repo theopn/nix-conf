@@ -2,16 +2,7 @@
 
 | ![niri-sc](https://raw.githubusercontent.com/theopn/haunted-tiles/refs/heads/main/assets/niri-sc.png) |
 | :--:                                                                                                  |
-| NixOS + Niri on `wittgenstein` (my Framework 13)                                                           |
-
-I was peer-pressured into using Nix (and later the Dendritic Pattern).
-And I am glad I was; it turned out to be perfect for a control freak like me.
-
-> [!NOTE]
-> My [original dotfiles repository](https://github.com/theopn/dotfiles) isn't dead.
-> I will backport any major changes there.
-> Because you never know when the urge to distrohop will strike again.
-
+| NixOS + Niri on `wittgenstein` (my Framework 13)                                                      |
 
 ## Hosts
 
@@ -28,9 +19,13 @@ Roughly every 2 weeks:
 1. Switch to the `flake-update-testing` branch.
 2. Run `make update` to update `flake.lock`.
 3. Iron out any breaking changes and implement new features.
-4. Test the updated packages features for about a week or two.
-5. Merge the branch into `main`.
-6. Repeat.
+4. If needed, edit my dotfiles (see [Nix-Dotfiles Hybrid Design](#nix-dotfiles-hybrid-design) below):
+    1. Set `is_using_local_dotfiles = true;` in `./modules/dotfiles.nix`.
+    2. Edit `~/dotfiles` and test with `make $(hostname)-test`.
+    3. Commit and push `~/dotfiles`, set the variable back to `false`, and run `make update-dotfiles` to pin the new commit.
+5. Test the updated packages and features for about a week or two.
+6. Merge the branch into `main`.
+7. Repeat.
 
 
 ## Structure Overview
@@ -67,6 +62,23 @@ $ tree
     Note that subdirectories are purely for organizational purposes; their folder names are not referenced anywhere in the config.
 
 See [my blog post about the partial Dendritic pattern](https://theopark.me/blog/2026-08-19-partial-dendritic-pattern/) for more information.
+
+
+## Nix-Dotfiles Hybrid Design
+
+My Nix configuration (most of the system settings, services, and Niri config) and my [traditional dotfiles repository](https://github.com/theopn/dotfiles) (shell, Neovim, and other cross-platform dev tools) coexist.
+
+Instead of using Stow like I do on other platforms, `./modules/dotfiles.nix` provides a `dot` function that offers both the reproducibility of Nix and the flexibility of regular dotfiles.
+
+- If `is_using_local_dotfiles` is `true`, Nix links to the local copy in `~/dotfiles`, so I can edit the dotfiles live and see the changes as I make them.
+    However, `make $(hostname)` does not work in this mode (it lacks the `--impure` flag), so I can only create temporary generations with `make $(hostname)-test`.
+- If `is_using_local_dotfiles` is `false`, Nix links to the pinned version in the Nix store, as specified by `flake.lock`.
+    I cannot edit the dotfiles in this mode (the symlinks point into the read-only store, and `~/dotfiles` is ignored).
+
+This lets me tinker with the dotfiles in local mode, push the changes once I am satisfied, and update `flake.lock` to pin them.
+
+See [my blog post](TODO) for more details behind this design decision.
+
 
 ## Adding a New Host
 
