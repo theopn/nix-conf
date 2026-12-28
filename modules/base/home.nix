@@ -37,6 +37,7 @@
       eza
       fd
       fzf
+      keychain
       ripgrep
       zoxide
 

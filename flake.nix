@@ -122,7 +122,7 @@
                 syncthing
 
                 # modules/linux
-                easyeffects keychain keyring nm-applet portal mate-polkit udiskie xdg-mime
+                easyeffects keyring nm-applet portal mate-polkit udiskie xdg-mime
                 # modules/wm
                 cliphist dconf dunst gammastep
                 niri { _module.args = { niriOutput = "eDP-1"; niriScale = 1.67; }; }
