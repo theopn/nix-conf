@@ -2,7 +2,6 @@
   flake.modules.homeManager.neovim = { pkgs, dot, ... }: {
     home.packages = with pkgs; [
       neovim tree-sitter
-      wl-clipboard
 
       # also needs
       # - clangd (clang-tools)
@@ -13,6 +12,8 @@
       bash-language-server
       lua-language-server
       nixd
+    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+      wl-clipboard
     ];
 
     home.file = dot "nvim";
