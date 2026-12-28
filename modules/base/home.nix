@@ -20,9 +20,6 @@
 
       # dev
       nodejs_24
-      (python3.withPackages (ps: with ps; [
-        python-lsp-server flake8 python-lsp-black pylsp-mypy
-      ]))
       #r
       cargo rustc
       clang-tools

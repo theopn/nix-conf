@@ -65,6 +65,9 @@
               theosHomeManagerModules = with self.modules.homeManager; [
                 home-base fonts
 
+                # modules/dev
+                python
+
                 # modules/editor
                 neovide
                 # modules/web
@@ -111,7 +114,7 @@
                 home-base fonts
 
                 # modules/dev
-                texlive
+                python texlive
                 # modules/editor
                 neovide
                 # modules/web
