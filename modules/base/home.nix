@@ -20,10 +20,12 @@
 
       # dev
       nodejs_24
-      python3
+      (python3.withPackages (ps: with ps; [
+        python-lsp-server flake8 python-lsp-black pylsp-mypy
+      ]))
       #r
-      cargo
-      rustc
+      cargo rustc
+      clang-tools
       sqlite
 
       # they have their own home-manager module, which I usually prefer

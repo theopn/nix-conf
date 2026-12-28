@@ -16,8 +16,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim.url = "github:nix-community/nixvim";
-
     # For the Dendritic pattern
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
@@ -66,7 +64,6 @@
               saymyname = "theopn"; # you're goddamn right
               theosHomeManagerModules = with self.modules.homeManager; [
                 home-base fonts
-                nixvim
 
                 # modules/editor
                 neovide
@@ -77,7 +74,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
-                lf starship tmux vim zsh
+                lf neovim starship tmux vim zsh
               ];
             })
           ];
@@ -112,12 +109,11 @@
               saymyname = "theopn"; # you're goddamn right
               theosHomeManagerModules = with self.modules.homeManager; [
                 home-base fonts
-                nixvim
 
+                # modules/dev
+                texlive
                 # modules/editor
                 neovide
-                # modules/shell
-                zsh
                 # modules/web
                 syncthing
 
@@ -134,7 +130,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
-                lf starship tmux vim zsh
+                lf neovim starship tmux vim zsh
               ];
             })
 
