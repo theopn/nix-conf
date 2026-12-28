@@ -41,10 +41,18 @@
     # Environment variables
     environment.localBinInPath = true;  # add ~/.local/bin to $PATH
     environment.variables = {
-      EDITOR = "nvim";
-      MANPAGER = "nvim +Man!";
-      LESSHISTFILE = "-";
+      XDG_SCREENSHOTS_DIR = "$HOME/Pictures";
+      XDG_PICTURES_DIR = "$HOME/Pictures";
     };
+
+    # Extra zsh functions in /etc/zsh*
+    # I could do this, but I want zsh to be extra stable
+    # since this is a login shell.
+    # Instead I will add all the features I want in Fish.
+    # programs.zsh = {
+    #   autosuggestions.enable = true;
+    #   syntaxHighlighting.enable = true;
+    # };
 
   };
 }
