@@ -39,6 +39,8 @@
       # it does (e.g., ripgrep does not parse config unless
       # RIPGREP_CONFIG_PATH is set). So it's better to use install them as packages,
       # and have my shell config deal with their initialization, integration, etc.
+      bat
+      btop
       eza
       fd
       fzf

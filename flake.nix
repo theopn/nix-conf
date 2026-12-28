@@ -68,8 +68,6 @@
                 home-base fonts
                 nixvim
 
-                # modules/cli-tools
-                bat btop
                 # modules/editor
                 neovide
                 # modules/shell
@@ -118,8 +116,6 @@
                 home-base fonts
                 nixvim
 
-                # modules/cli-tools
-                bat btop
                 # modules/editor
                 neovide
                 # modules/shell
