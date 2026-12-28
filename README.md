@@ -24,7 +24,7 @@ Roughly every 2 weeks:
     2. Edit `~/dotfiles` and test with `make $(hostname)-test`.
     3. Commit and push `~/dotfiles`, set the variable back to `false`, and run `make update-dotfiles` to pin the new commit.
 5. Test the updated packages and features for about a week or two.
-6. Merge the branch into `main`.
+6. Merge the branch into `main` and tag the merge commit to show that it's stable.
 7. Repeat.
 
 
