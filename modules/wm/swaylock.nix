@@ -25,6 +25,8 @@
             echo "Usage: theo-set-wallpaper <image path>"
             exit 1
           fi
+          FONT="ProggyClean-Nerd-Font"
+          ICON=""
           ASSETS_DIR="''${XDG_DATA_HOME:-$HOME/.local/share}/theoshell/sway"
           mkdir -p "$ASSETS_DIR"
           WALLPAPER="$ASSETS_DIR/wallpaper.png"
@@ -39,7 +41,7 @@
           # Generate lockscreen image with imagemagick and Nerdfont lock icon
           magick "$WALLPAPER"                       \
           -blur 0x8 -fill black -colorize 40%     \
-          -font "ProggyClean-Nerd-Font" -pointsize 180 -fill white -gravity center -annotate +0+0 "" \
+          -font "$FONT" -pointsize 180 -fill white -gravity center -annotate +0+0 "$ICON" \
           "$LOCKSCREEN"
           # Respawn swaybg (|| true for in case it failed to kill)
           pkill swaybg || true
