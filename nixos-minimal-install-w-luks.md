@@ -205,7 +205,7 @@ Create a sample `flake.nix` in the `/mnt/etc/nixos` directory:
 	inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; };
 	outputs = inputs@{ self, nixpkgs, ... }:
 	{
-		nixosConfigurations.myhostname = nixpkgs.lib.nixosSystem {
+		nixosConfigurations.wittgenstein = nixpkgs.lib.nixosSystem {
 			system = "x86_64-linux";
 			modules = [ ./configuration.nix ];
 		};
@@ -214,17 +214,77 @@ Create a sample `flake.nix` in the `/mnt/etc/nixos` directory:
 
 ```
 
-Go to `configuration.nix` and do the following:
+Go through the `configuration.nix` to ensure that you have a sensible environment upon installation.
+Example:
 
-- Add following (`allowUnfree` is generally needed for hardware drivers)
-    ```nix
-    nixpkgs.config.allowUnfree = true;
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-    ```
-- Set `networking.hostName` to match `myhostname`
-- Configure user(s)
-- Enable networking
-- (optional) add display manager and DE/WM
+```nix
+# Edit this configuration file to define what should be installed on
+# your system. Help is available in the configuration.nix(5) man page, on
+# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  # add this so I can use flake
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;  # important to allow certain drivers
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Use latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  networking.hostName = "wittgenstein"; # Define your hostname.
+
+  # Configure network connections interactively with nmcli or nmtui.
+  networking.networkmanager.enable = true;
+
+  # Set your time zone.
+  time.timeZone = "America/New_York";
+
+  services.displayManager.gdm.enable = true;
+  programs.niri.enable = true;
+
+  # Enable touchpad support (enabled default in most desktopManager).
+  services.libinput.enable = true;
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.theopn = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "networkmanager" "input" ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
+      tree
+    ];
+  };
+
+  programs.firefox.enable = true;
+
+  # List packages installed in system profile.
+  # You can use https://search.nixos.org/ to find more packages (and options).
+  environment.systemPackages = with pkgs; [
+    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    alacritty
+    git
+    make
+  ];
+
+  # nix yapping...
+  #
+  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
+  system.stateVersion = "25.11"; # Did you read the comment?
+
+}
+```
+
+And install NixOS
 
 ```sh
 cd /mnt/etc/nixos
