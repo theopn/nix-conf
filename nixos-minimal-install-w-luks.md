@@ -13,7 +13,7 @@ sudo gdisk /dev/sda
 # verify no partition exists
 lsblk -f
 
-sudo dd if=$ISO_PATH of=/dev/sda bs=1M status=progress
+sudo dd if=$ISO_PATH of=/dev/sda bs=1M status=progress conv=fdatasync
 ```
 
 ## Boot & WiFi
@@ -31,7 +31,7 @@ nmcli device wifi connect "$SSID" --ask
 ```sh
 # get the name of the disk
 lsblk
-# or /dev/sda1
+# or /dev/sda or /dev/sdb depending on the SSD type
 DISK=/dev/nvme0n1
 
 gdisk $DISK
@@ -51,22 +51,25 @@ gdisk $DISK
 #    Last Sector: +1G
 #    Hex code or GUID: ef00
 #    ``
-# 2. `n` to make a new partition (LVM root)
+# 2. `n` to make a new partition (LUKS with LVM inside)
 #    ``
 #    Partition Number: 2
 #    First Sector: <RET>
 #    Last Sector: <RET> (rest of the disk)
-#    Hex code or GUID: 8e00
+#    Hex code or GUID: 8309
 #    ``
+#    - Note on code: it really doesn't matter, just a label.
+#                    Use 8e00 for regular LVM without LUKS.
 # 3. `w` to write and exit
 
 # Verify that /dev/nvme0n1p1 and /dev/nvme0n1p2 exist and is of right format
-lsblk -f
+gdisk -l $DISK
 ```
 
 ## LUKS
 
 ```sh
+# or /dev/sda2 if SATA
 LVM_PART=/dev/nvme0n1p2
 cryptsetup luksFormat -v --label=NIXOS_LUKS $LVM_PART
 
@@ -94,6 +97,7 @@ lvcreate --extents 100%FREE  --name root $GROUP_NAME
 ## Filesys
 
 ```sh
+# or /dev/sda1 if SATA
 BOOT_PART=/dev/nvme0n1p1
 mkfs.vfat -n NIXOS_BOOT $BOOT_PART
 
@@ -107,7 +111,7 @@ mkswap    -L NIXOS_SWAP /dev/mapper/lvmroot-swap
 mount /dev/disk/by-label/NIXOS_ROOT /mnt
 
 mkdir /mnt/boot
-mount /dev/disk/by-label/NIXOS_BOOT /mnt/boot
+mount -o umask=0077 /dev/disk/by-label/NIXOS_BOOT /mnt/boot
 
 swapon -L NIXOS_SWAP
 
@@ -175,19 +179,27 @@ mv ./hosts/wittgenstein/hardware-configuration-2.nix ./hosts/wittgenstein/hardwa
 # also change name of the hardware module in `flake.nix`
 
 # install NixOS
+# you should get a prompt for root password after it's done
 nixos-install --flake .#wittgenstein
-# set root password
+# back up the modified config directory
+cp -a ~/nix-conf /mnt/root/
 reboot
 
-# login as root and then run `passwd`
+# login as root and set user password
 passwd theopn
+# logout, and log back as me
+exit
+
+# move the config directory back
+sudo mv /root/nix-conf ~/
+sudo chown -R $USER:users ~/nix-conf
 ```
 
 ## Option 2: Creating a new Flake and Install NixOS
 
 Create a sample `flake.nix` in the `/mnt/etc/nixos` directory:
 
-```sh
+```nix
 {
 	description = "Theo's Initial NixOS Flake";
 	inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; };
@@ -204,22 +216,24 @@ Create a sample `flake.nix` in the `/mnt/etc/nixos` directory:
 
 Go to `configuration.nix` and do the following:
 
-- Add following (`unFree` is generally needed for hardware drivers)
+- Add following (`allowUnfree` is generally needed for hardware drivers)
     ```nix
     nixpkgs.config.allowUnfree = true;
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     ```
-- Set `hostname`
+- Set `networking.hostName` to match `myhostname`
 - Configure user(s)
 - Enable networking
 - (optional) add display manager and DE/WM
 
 ```sh
+cd /mnt/etc/nixos
+# install NixOS
+# you should get a prompt for root password after it's done
 nixos-install --flake .#myhostname
-# set root password
 reboot
 
-# login as root and then run `passwd`
+# login as root and set user password
 passwd theopn
 ```
 
