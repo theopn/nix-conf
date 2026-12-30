@@ -58,8 +58,8 @@
       # instead of $HOME/.nix-profile, the file is located at /etc
       # See: https://nix-community.github.io/home-manager/faq/session-variables.html
       shellInit = ''
-        [ -r /etc/profiles/per-user/theopn/etc/profile.d/hm-session-vars.sh ] \
-        && . /etc/profiles/per-user/theopn/etc/profile.d/hm-session-vars.sh
+        [ -r /etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh ] \
+         && . /etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh
       '';
     };
 
