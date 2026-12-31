@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Requires: rofi, dunstctl, jq, pgrep, awk, sed
+set -euo pipefail
 
 function replace_special_char() {
   # replace & < > since Rofi throws Pango error with them
@@ -7,7 +8,7 @@ function replace_special_char() {
 }
 
 function get_notif_list() {
-  local uptime=$(awk '{print $1}' /proc/uptime)
+  local uptime; uptime=$(awk '{print $1}' /proc/uptime)
 
   echo "$HIST_JSON" | jq -r --arg uptime "$uptime" '
   .data[0][] |
@@ -55,20 +56,21 @@ while true; do
 
   # -format i to return index as an output instead of str
   # -i for case insensitivity
-  idx=$(get_notif_list | rofi -dmenu -p "History>" -markup-rows -format i -i  \
+  # -no-custom so that Rofi doesn't return whatever I typed and doesn't match anything
+  idx=$(get_notif_list | rofi -dmenu -p "History>" -markup-rows -format i -i -no-custom  \
     -mesg "<span size=\"small\">ESC to quit</span>"     \
     -theme-str 'window {height: 800px; width: 800px;}'  \
     -theme-str 'listview {columns: 1;}'                 \
     -theme-str 'textbox {horizontal-align: 0.5;}'       \
-  )
+  ) || true
   # Exit if no selection
   [[ -z "$idx" ]] && exit 0
 
   # set variables with jq
-  eval $(set_shell_var "$idx")
+  eval "$(set_shell_var "$idx")"
 
   msg="<b>App:</b> $(replace_special_char "$APP")
-<b>ID:</b> "$ID" | <b>Urgency:</b> "$URGENCY"
+<b>ID:</b> $ID | <b>Urgency:</b> $URGENCY
 <b>Summary:</b> $(replace_special_char "$SUMMARY")
 $(replace_special_char "$BODY")
   "
@@ -77,15 +79,15 @@ $(replace_special_char "$BODY")
     -markup-rows \
     -theme-str 'mainbox {children: [ "message", "listview" ];}' \
     -theme-str 'listview {columns: 3; lines: 1;}'               \
-)
+) || true
 
   if [[ -z "$action" ]]; then
     exit 0
   elif [[ "$action" == "delete" ]]; then
-    warn_confirm=$(warn_dunst_duplicate_id)
+    warn_confirm=$(warn_dunst_duplicate_id) || true
     [[ "$warn_confirm" == "gotcha" ]] && dunstctl history-rm "$ID"
   elif [[ "$action" == "display" ]]; then
-    warn_confirm=$(warn_dunst_duplicate_id)
+    warn_confirm=$(warn_dunst_duplicate_id) || true
     [[ "$warn_confirm" == "gotcha" ]] && dunstctl history-pop "$ID"
   fi
 

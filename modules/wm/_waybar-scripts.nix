@@ -17,8 +17,9 @@
   };
 
   ##### Dunst history manager #####
-  # Using writeShellScriptBin, which does not run ShellCheck,
-  # because I am too lazy to fix some warnings
-  theo-rofi-dunst-manager = pkgs.writeShellScriptBin "theo-rofi-dunst-manager"
-  (builtins.readFile ./scripts/rofi-dunst-manager.sh);
+  theo-rofi-dunst-manager = pkgs.writeShellApplication {
+    name = "theo-rofi-dunst-manager";
+    runtimeInputs = with pkgs; [ rofi dunst jq gawk gnused ];
+    text = builtins.readFile ./scripts/rofi-dunst-manager.sh;
+  };
 }
