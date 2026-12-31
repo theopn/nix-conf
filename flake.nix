@@ -67,9 +67,6 @@
 
                 # modules/dev
                 python
-
-                # modules/editor
-                neovide
                 # modules/web
                 syncthing
 
@@ -77,7 +74,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "ProggyClean Nerd Font"; kittyFontSize = 22; }; }
-                lf neovim starship tmux vim zsh
+                lf neovide neovim starship tmux vim zsh
               ];
             })
           ];
@@ -115,8 +112,6 @@
 
                 # modules/dev
                 python texlive
-                # modules/editor
-                neovide
                 # modules/web
                 syncthing
 
@@ -133,7 +128,7 @@
                 dotfiles
                 fastfetch fish git
                 kitty { _module.args = { kittyFontName = "FantasqueSansM Nerd Font"; kittyFontSize = 16; }; }
-                lf neovim starship tmux vim zsh
+                lf neovide neovim starship tmux vim zsh
               ];
             })
 
