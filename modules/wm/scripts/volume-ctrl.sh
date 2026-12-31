@@ -30,7 +30,8 @@ function show_volume_notif() {
     -h int:value:"${volume}" -h string:hlcolor:"${bar_color}"
 }
 
-case $1 in
+# $1 or (:-) empty string so that fallback can be reached
+case "${1:-}" in
   up)   wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;  # limit to 1.0
   down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
   mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;

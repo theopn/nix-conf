@@ -34,7 +34,8 @@ function show_brightness_notif() {
 
 }
 
-case $1 in
+# $1 or (:-) empty string so that fallback can be reached
+case "${1:-}" in
   up)   brightnessctl set +5% ;;
   down) brightnessctl set 5%- ;;
   *)    echo "No argument specified" ;;
