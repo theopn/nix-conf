@@ -5,6 +5,10 @@
         # compilation
         latexmk luatex synctex
 
+        biblatex biblatex-apa biber
+        csquotes
+        apa7 scalerel threeparttable endfloat
+
         amsmath amstex amsfonts
         enumitem minted soul hyperref framed
         tcolorbox ps.import xcolor
