@@ -4,13 +4,13 @@ RED   := $(shell tput setaf 1)
 GREEN := $(shell tput setaf 2)
 BLUE  := $(shell tput setaf 4)
 
-.PHONY: update clean history diff beauvoir wittgenstein wittgenstein-switch wittgenstein-test wittgenstein-boot
+.PHONY: update update-dotfiles clean history diff beauvoir wittgenstein wittgenstein-switch wittgenstein-test wittgenstein-local-dotfiles wittgenstein-boot
 .DEFAULT_GOAL := $(shell hostname -s)
 
 # Utility commands
 update:
-	@echo "$(BOLD)$(GREEN)===== Updating flake lock =====$(RESET)"
-	nix flake update
+	@echo "$(BOLD)$(GREEN)===== Updating flake.lock (except dotfiles) =====$(RESET)"
+	nix flake update $$(nix flake metadata --json | jq -r '.locks.nodes.root.inputs | keys[]' | grep -vx dotfiles)
 
 update-dotfiles:
 	@echo "$(BOLD)$(GREEN)===== Updating dotfiles hash =====$(RESET)"
@@ -53,12 +53,20 @@ wittgenstein-test:
 		exit 1; \
 	fi
 	@echo "$(BOLD)$(BLUE)=====> Testing wittgenstein <=====$(RESET)"
-# --impure lets Nix read local directories (i.e., `~/dotfiles`)
-# Combined with the function I made in `./modules/dotfiles.nix`, this can be useful.
-# However, I obvi odn't want it in `switch` or `boot` since
-# actual generations should only contain reproducible build; i.e., only files from Nix
-# See aforementioned `dotfiles.nix` for the testing workflow.
-	sudo nixos-rebuild test --impure --flake .#wittgenstein
+	sudo nixos-rebuild test --flake .#wittgenstein
+
+wittgenstein-local-dotfiles:
+	@if [ "$$(uname)" != "Linux" ]; then \
+		echo "$(BOLD)$(RED)===== come on theo =====$(RESET)"; \
+		exit 1; \
+	fi
+	@echo "$(BOLD)$(BLUE)=====> Testing wittgenstein with local copy of dotfiles <=====$(RESET)"
+# --impure lets Nix read local directories (i.e., `~/dotfiles`).
+# Use in combination with the function I made in `./modules/dotfiles.nix`.
+# I obvi don't want --impure in `switch` or `boot`
+# since actual generation should only contain reproducible build,
+# i.e., only files in this nix-conf repository.
+	sudo env LOCAL_DOTFILES=1 nixos-rebuild test --impure --flake .#wittgenstein
 
 wittgenstein-boot:
 	@if [ "$$(uname)" != "Linux" ]; then \

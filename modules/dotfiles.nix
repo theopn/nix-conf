@@ -5,16 +5,14 @@
   # and creates symlinks for individual files.
   # `is_using_local_version` deteremines whether to use the version in `flake.lock` or ~/dotfiles
   # Workflow:
-  # 1. Set the variable to true and rebuild (with --impure flag; use `make wittgenstein-test`)
+  # 1. Supply LOCAL_DOTFILES=1 and rebuild using --impure flag (use `make wittgenstein-local-dotfiles`)
+  #    `make wittgenstein` (full rebuild switch) should be rerjected since it lacks --impure flag
   # 2. Make changes in Dotfiles repo, commit, and test the system
   # 3. `nix flake update dotfiles` to update the Dotfiles hash when everything is deemed stable
   flake.modules.homeManager.dotfiles = { config, lib, ... }:
   let
-      # Set to `true` to use ~/dotfiles instead for testing
-      # `make wittgenstein` should be rejected since it doesn't have --impure flag
-      # Use `make wittgenstein-test`
-      is_using_local_dotfiles = false;
-      # is_using_local_dotfiles = true;
+    # If set true (LOCAL_DOTFILES=1), use ~/dotfiles instead of pinned version
+    is_using_local_dotfiles = builtins.getEnv "LOCAL_DOTFILES" == "1";
     local_dotfiles = "${config.home.homeDirectory}/dotfiles";
   in {
     _module.args.dot = pkg:

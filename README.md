@@ -17,13 +17,13 @@
 Roughly every 2 weeks:
 
 1. Switch to the `flake-update-testing` branch.
-2. Run `make update` to update `flake.lock`.
+2. Run `make update && make` to update `flake.lock` and packages (except the dotfiles hash).
 3. Iron out any breaking changes and implement new features.
 4. If needed, edit my dotfiles (see [Nix-Dotfiles Hybrid Design](#nix-dotfiles-hybrid-design) below):
-    1. Set `is_using_local_dotfiles = true;` in `./modules/dotfiles.nix`.
-    2. Edit `~/dotfiles` and test with `make $(hostname)-test`.
-    3. Commit and push `~/dotfiles`, set the variable back to `false`, and run `make update-dotfiles` to pin the new commit.
-5. Test the updated packages and features for about a week or two.
+    1. Run `make wittgenstein-local-dotfiles` to test with the local copy in `~/dotfiles`.
+    2. Edit `~/dotfiles`, then commit and push once satisfied.
+    3. Run `make update-dotfiles` to pin the new commit.
+5. Test the updated packages and configuration for about a week or two.
 6. Merge the branch into `main` and tag the merge commit to show that it's stable.
 7. Repeat.
 
@@ -45,7 +45,7 @@ $ tree
 └── modules
     ├── base
     │   └── modules...
-    ├── cli-tools
+    ├── from-dotfiles
     │   └── modules...
     ├── mac
     │   └── modules...
@@ -70,10 +70,13 @@ My Nix configuration (most of the system settings, services, and Niri config) an
 
 Instead of using Stow like I do on other platforms, `./modules/dotfiles.nix` provides a `dot` function that offers both the reproducibility of Nix and the flexibility of regular dotfiles.
 
-- If `is_using_local_dotfiles` is `true`, Nix links to the local copy in `~/dotfiles`, so I can edit the dotfiles live and see the changes as I make them.
-    However, `make $(hostname)` does not work in this mode (it lacks the `--impure` flag), so I can only create temporary generations with `make $(hostname)-test`.
+- If `is_using_local_dotfiles` is `true`, Nix links to the local copy in `~/dotfiles`, so I can edit the dotfiles and see the changes as I make them.
+    This mode is only reachable through `make $(hostname)-local-dotfiles` (requires `--impure` flag), which creates a temporary (`nixos-rebuild test`) generation.
 - If `is_using_local_dotfiles` is `false`, Nix links to the pinned version in the Nix store, as specified by `flake.lock`.
     I cannot edit the dotfiles in this mode (the symlinks point into the read-only store, and `~/dotfiles` is ignored).
+
+To make things easier, `is_using_local_dotfiles` follows the environment variable `LOCAL_DOTFILES=1`, which `make $(hostname)-local-dotfiles` sets automatically.
+The other `make $(hostname)` variations do not set it, so they build from the pinned, uneditable dotfiles.
 
 This lets me tinker with the dotfiles in local mode, push the changes once I am satisfied, and update `flake.lock` to pin them.
 
@@ -125,14 +128,14 @@ See [my blog post](TODO) for more details behind this design decision.
             (mkHomeManager {
                 saymyname = "theopn"; # you're goddamn right
                 theosHomeManagerModules = with self.modules.homeManager; [
-                home-base fonts nixvim
+                home-base fonts dotfiles
 
                 other home manager modules for this system
                 ];
               })
         ];
     };
-    ````
+    ```
 3. Run `make`!
 
 
