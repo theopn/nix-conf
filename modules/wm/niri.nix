@@ -43,6 +43,14 @@
       };
     };
 
+
+    # I am indifferent about the new KDL config module ngl.
+    # So I always want to be ready to go back to the good ol' `config.kdl`,
+    # which means exposing custom scripts globally by installing it as packages.
+    home.packages = [
+    ] ++ builtins.attrValues myscripts;
+
+
     # They finally added the Niri module and KDL config!!!!
     # https://github.com/nix-community/home-manager/pull/9685
     wayland.windowManager.niri = {
@@ -153,10 +161,15 @@
           "Mod+Space".spawn = [ "rofi" "-show" "drun" ];
           "Mod+Shift+P" = {
             _props.hotkey-overlay-title = "Spawn `theo-rofi-powermenu`";
-            spawn = [ "${lib.getExe myscripts.theo-rofi-powermenu}" ];
+            spawn = [ "theo-rofi-powermenu" ];
           };
-          "Print".spawn = [ "${lib.getExe myscripts.theo-rofi-screenshot}" ];
-          "Ctrl+Print".spawn = [ "${lib.getExe myscripts.theo-rofi-screenrecord}" ];
+          # do something like this if I ever change my mind and don't install scripts globally
+          # "Mod+Shift+P" = {
+          #   _props.hotkey-overlay-title = "Spawn `theo-rofi-powermenu`";
+          #   spawn = [ "${lib.getExe myscripts.theo-rofi-powermenu}" ];
+          # };
+          "Print".spawn = [ "theo-rofi-screenshot" ];
+          "Ctrl+Print".spawn = [ "theo-rofi-screenrecord" ];
           "Shift+Print" = {
             _props.hotkey-overlay-title = "Spawn Niri screenshot";
             screenshot = {};
@@ -171,16 +184,16 @@
           #"Mod+Shift+V".spawn = [ "rofi" "-modi" "clipboard:cliphist-rofi-img" "-show" "clipboard" "-show-icons" ];
 
           # Function keys
-          "XF86AudioRaiseVolume" = { _props.allow-when-locked = true; spawn = [ "${lib.getExe myscripts.theo-volume-ctrl}" "up" ]; };
-          "XF86AudioLowerVolume" = { _props.allow-when-locked = true; spawn = [ "${lib.getExe myscripts.theo-volume-ctrl}" "down" ]; };
-          "XF86AudioMute" = { _props.allow-when-locked = true; spawn = [ "${lib.getExe myscripts.theo-volume-ctrl}" "mute" ]; };
+          "XF86AudioRaiseVolume" = { _props.allow-when-locked = true; spawn = [ "theo-volume-ctrl" "up" ]; };
+          "XF86AudioLowerVolume" = { _props.allow-when-locked = true; spawn = [ "theo-volume-ctrl" "down" ]; };
+          "XF86AudioMute" = { _props.allow-when-locked = true; spawn = [ "theo-volume-ctrl" "mute" ]; };
           "XF86AudioMicMute" = { _props.allow-when-locked = true; spawn-sh = [ "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" ]; };
           "XF86AudioPlay" = { _props.allow-when-locked = true; spawn-sh = [ "${pkgs.playerctl}/bin/playerctl play-pause" ]; };
           "XF86AudioStop" = { _props.allow-when-locked = true; spawn-sh = [ "${pkgs.playerctl}/bin/playerctl stop" ]; };
           "XF86AudioPrev" = { _props.allow-when-locked = true; spawn-sh = [ "${pkgs.playerctl}/bin/playerctl previous" ]; };
           "XF86AudioNext" = { _props.allow-when-locked = true; spawn-sh = [ "${pkgs.playerctl}/bin/playerctl next" ]; };
-          "XF86MonBrightnessUp" = { _props.allow-when-locked = true; spawn = [ "${lib.getExe myscripts.theo-brightness-ctrl}" "up" ]; };
-          "XF86MonBrightnessDown" = { _props.allow-when-locked = true; spawn = [ "${lib.getExe myscripts.theo-brightness-ctrl}" "down" ]; };
+          "XF86MonBrightnessUp" = { _props.allow-when-locked = true; spawn = [ "theo-brightness-ctrl" "up" ]; };
+          "XF86MonBrightnessDown" = { _props.allow-when-locked = true; spawn = [ "theo-brightness-ctrl" "down" ]; };
 
           # Window manager
           "Mod+O" = { _props.repeat = false; toggle-overview = {}; };
