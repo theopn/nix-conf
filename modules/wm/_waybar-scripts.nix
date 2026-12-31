@@ -3,11 +3,12 @@
   # Deploying custom shell scripts used in Niri
 
   ##### Renaming current Rofi Workspace #####
-  theo-rofi-niri-workspace-rename = pkgs.writeShellApplication {
-    name = "theo-rofi-niri-workspace-rename";
-    runtimeInputs = with pkgs; [ rofi ];
-    text = builtins.readFile ./scripts/rofi-niri-workspace-rename.sh;
-  };
+  # I'm using writeShellScriptBin because why not.
+  # It's more flexible (doesn't enforce ShellCheck) but less safe cousin of writeShellApplication.
+  # Use it if you genuinely can't be bothered to refactor the script
+  theo-rofi-niri-workspace-rename =
+    pkgs.writeShellScriptBin "theo-rofi-niri-workspace-rename"
+      (builtins.readFile ./scripts/rofi-niri-workspace-rename.sh);
 
   ##### Controlling Dunst status #####
   theo-rofi-dnd = pkgs.writeShellApplication {
