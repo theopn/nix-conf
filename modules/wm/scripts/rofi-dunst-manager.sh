@@ -4,7 +4,7 @@ set -euo pipefail
 
 function replace_special_char() {
   # replace & < > since Rofi throws Pango error with them
-  echo "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
+  printf '%s\n' "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
 }
 
 function get_notif_list() {
@@ -32,15 +32,6 @@ function set_shell_var() {
   '
 }
 
-function warn_dunst_duplicate_id() {
-  echo -e "gotcha\nback" | rofi -dmenu  --markup-rows           \
-    -theme-str 'mainbox {children: [ "message", "listview" ];}' \
-    -theme-str 'listview {columns: 2; lines: 1;}'               \
-    -theme-str 'textbox {horizontal-align: 0.5;}'               \
-    -theme-str 'element-text {horizontal-align: 0.5;}'          \
-    -mesg '[FYI] Dunst will pick the <i>oldest</i> notification with the same ID, which might not be this one.'
-}
-
 ##### main execution #####
 
 if ! pgrep -x "dunst" > /dev/null && ! pgrep -x ".dunst-wrapped" > /dev/null; then
@@ -58,7 +49,7 @@ while true; do
   # -i for case insensitivity
   # -no-custom so that Rofi doesn't return whatever I typed and doesn't match anything
   idx=$(get_notif_list | rofi -dmenu -p "History>" -markup-rows -format i -i -no-custom  \
-    -mesg "<span size=\"small\">ESC to quit</span>"     \
+    -mesg "<span size=\"small\">[FYI] Dunst will pick the <i>oldest</i> notification with the same ID, so <b>delete</b> and <b>display</b> might not work well for repeated notifications (e.g., Spotify Now Playing)</span>" \
     -theme-str 'window {height: 800px; width: 800px;}'  \
     -theme-str 'listview {columns: 1;}'                 \
     -theme-str 'textbox {horizontal-align: 0.5;}'       \
@@ -79,16 +70,13 @@ $(replace_special_char "$BODY")
     -markup-rows \
     -theme-str 'mainbox {children: [ "message", "listview" ];}' \
     -theme-str 'listview {columns: 3; lines: 1;}'               \
-) || true
+  ) || true
 
-  if [[ -z "$action" ]]; then
-    exit 0
-  elif [[ "$action" == "delete" ]]; then
-    warn_confirm=$(warn_dunst_duplicate_id) || true
-    [[ "$warn_confirm" == "gotcha" ]] && dunstctl history-rm "$ID"
-  elif [[ "$action" == "display" ]]; then
-    warn_confirm=$(warn_dunst_duplicate_id) || true
-    [[ "$warn_confirm" == "gotcha" ]] && dunstctl history-pop "$ID"
-  fi
+  case "$action" in
+    "")        exit 0 ;;
+    "delete")  dunstctl history-rm "$ID" ;;
+    "display") dunstctl history-pop "$ID" ;;
+    "back")    ;;  # fall through to the next loop iteration
+  esac
 
 done
