@@ -156,7 +156,10 @@
             };
 
             battery = {
-              bat = "BAT1";
+              # You can specify /org/freedesktop/UPower/devices/battery_BATn
+              # from `upower -d`, but leaving it seemst to make it grab the
+              # DisplayDevice, which is fine.
+              #bat = "BAT1";
               states = {
                 good = 95;
                 warning = 30;
