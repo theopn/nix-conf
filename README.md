@@ -20,7 +20,7 @@ Roughly every 2 weeks:
 2. Run `make update && make` to update `flake.lock` and packages (except the dotfiles hash).
 3. Iron out any breaking changes and implement new features.
 4. If needed, edit my dotfiles (see [Nix-Dotfiles Hybrid Design](#nix-dotfiles-hybrid-design) below):
-    1. Run `make wittgenstein-local-dotfiles` to test with the local copy in `~/dotfiles`.
+    1. Run `make wittgenstein-test-local-dotfiles` to test with the local copy in `~/dotfiles`.
     2. Edit `~/dotfiles`, then commit and push once satisfied.
     3. Run `make update-dotfiles` to pin the new commit.
 5. Test the updated packages and configuration for about a week or two.
@@ -75,7 +75,7 @@ Instead of using Stow like I do on other platforms, `./modules/dotfiles.nix` pro
 - If `is_using_local_dotfiles` is `false`, Nix links to the pinned version in the Nix store, as specified by `flake.lock`.
     I cannot edit the dotfiles in this mode (the symlinks point into the read-only store, and `~/dotfiles` is ignored).
 
-To make things easier, `is_using_local_dotfiles` follows the environment variable `LOCAL_DOTFILES=1`, which `make $(hostname)-local-dotfiles` sets automatically.
+To make things easier, `is_using_local_dotfiles` follows the environment variable `LOCAL_DOTFILES=1`, which `make $(hostname)-test-local-dotfiles` sets automatically.
 The other `make $(hostname)` variations do not set it, so they build from the pinned, uneditable dotfiles.
 
 This lets me tinker with the dotfiles in local mode, push the changes once I am satisfied, and update `flake.lock` to pin them.

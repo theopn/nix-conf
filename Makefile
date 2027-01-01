@@ -55,7 +55,7 @@ wittgenstein-test:
 	@echo "$(BOLD)$(BLUE)=====> Testing wittgenstein <=====$(RESET)"
 	sudo nixos-rebuild test --flake .#wittgenstein
 
-wittgenstein-local-dotfiles:
+wittgenstein-test-local-dotfiles:
 	@if [ "$$(uname)" != "Linux" ]; then \
 		echo "$(BOLD)$(RED)===== come on theo =====$(RESET)"; \
 		exit 1; \
